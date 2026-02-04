@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sonakshi ❤️</title>
+
+<style>
+body {
+background: linear-gradient(135deg,#ff4d6d,#ff85a1);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+font-family:Segoe UI;
+color:white;
+overflow:hidden;
+}
+
+.container{
+background:rgba(255,255,255,0.15);
+padding:50px;
+border-radius:30px;
+backdrop-filter:blur(8px);
+text-align:center;
+z-index:5;
+}
+
+button{
+padding:12px 40px;
+font-size:1.1rem;
+border:none;
+border-radius:12px;
+cursor:pointer;
+width:200px;
+}
+
+#yesBtn{background:#2d3436;color:white;}
+#noBtn{background:#f1f2f6;}
+
+.heart-bg{
+position:absolute;
+font-size:20px;
+animation:float 6s linear infinite;
+opacity:0.6;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+/* LOVE TEXT ANIMATION */
+.love-text{
+font-size:3rem;
+animation:pulse 1s infinite;
+margin-top:20px;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.2);}
+100%{transform:scale(1);}
+}
+
+/* HEART EXPLOSION */
+.explosion{
+position:absolute;
+font-size:30px;
+animation:boom 1s ease-out forwards;
+}
+
+@keyframes boom{
+0%{transform:scale(0);}
+100%{transform:scale(2) translateY(-150px);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="bg"></div>
+
+<div class="container" id="main">
+<div style="font-size:40px;">🤍</div>
+<h1>Will You Be My Valentine Sonakshi?</h1>
+
+<button id="yesBtn" onclick="celebrate()">Yes ❤️</button><br><br>
+<button id="noBtn" onmouseover="moveNo()">No</button>
+</div>
+
+<script>
+
+const bg=document.getElementById("bg");
+const hearts=["❤️","💖","🤍","🌸"];
+
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart-bg";
+h.innerText=hearts[Math.floor(Math.random()*4)];
+h.style.left=Math.random()*100+"vw";
+bg.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},300);
+
+const noBtn=document.getElementById("noBtn");
+const phrases=["Are you sure?","Think again!","Don't go 😢","Just say yes!"];
+let i=0;
+
+function moveNo(){
+noBtn.innerText=phrases[i];
+i=(i+1)%phrases.length;
+
+noBtn.style.position="fixed";
+noBtn.style.left=Math.random()*(window.innerWidth-200)+"px";
+noBtn.style.top=Math.random()*(window.innerHeight-50)+"px";
+}
+
+function celebrate(){
+document.getElementById("main").innerHTML=`
+<div style="font-size:60px;">💋🎉</div>
+<div class="love-text">I Love You Sonakshi ❤️</div>
+<p>You made my heart explode with happiness!</p>
+`;
+
+for(let i=0;i<30;i++){
+let e=document.createElement("div");
+e.className="explosion";
+e.innerText="❤️";
+e.style.left=Math.random()*100+"vw";
+e.style.top=Math.random()*100+"vh";
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),1000);
+}
+}
+
+</script>
+</body>
+</html>
